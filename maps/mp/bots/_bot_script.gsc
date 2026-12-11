@@ -206,7 +206,7 @@ bot_cry_for_help( attacker )
 			continue;
 		}
 		
-		dist = player.pers[ "bots" ][ "skill" ][ "help_dist" ];
+		dist = player.bot_pers.skill.help_dist;
 		dist *= dist;
 		
 		if ( distancesquared( self.origin, player.origin ) > dist )
@@ -292,223 +292,223 @@ difficulty()
 	{
 		if ( getcvarint( "bots_skill" ) != 9 )
 		{
-			switch ( self.pers[ "bots" ][ "skill" ][ "base" ] )
+			switch ( self.bot_pers.skill.base )
 			{
 				case 1:
-					self.pers[ "bots" ][ "skill" ][ "aim_time" ] = 0.6;
-					self.pers[ "bots" ][ "skill" ][ "init_react_time" ] = 1500;
-					self.pers[ "bots" ][ "skill" ][ "reaction_time" ] = 1000;
-					self.pers[ "bots" ][ "skill" ][ "no_trace_ads_time" ] = 500;
-					self.pers[ "bots" ][ "skill" ][ "no_trace_look_time" ] = 600;
-					self.pers[ "bots" ][ "skill" ][ "remember_time" ] = 750;
-					self.pers[ "bots" ][ "skill" ][ "fov" ] = 0.7;
-					self.pers[ "bots" ][ "skill" ][ "dist_max" ] = 2500;
-					self.pers[ "bots" ][ "skill" ][ "dist_start" ] = 1000;
-					self.pers[ "bots" ][ "skill" ][ "spawn_time" ] = 0.75;
-					self.pers[ "bots" ][ "skill" ][ "help_dist" ] = 0;
-					self.pers[ "bots" ][ "skill" ][ "semi_time" ] = 0.9;
-					self.pers[ "bots" ][ "skill" ][ "shoot_after_time" ] = 1;
-					self.pers[ "bots" ][ "skill" ][ "aim_offset_time" ] = 1.5;
-					self.pers[ "bots" ][ "skill" ][ "aim_offset_amount" ] = 4;
-					self.pers[ "bots" ][ "skill" ][ "bone_update_interval" ] = 2;
-					self.pers[ "bots" ][ "skill" ][ "bones" ] = "j_spine4,j_ankle_le,j_ankle_ri";
-					self.pers[ "bots" ][ "skill" ][ "ads_fov_multi" ] = 0.5;
-					self.pers[ "bots" ][ "skill" ][ "ads_aimspeed_multi" ] = 0.5;
+					self.bot_pers.skill.aim_time = 0.6;
+					self.bot_pers.skill.init_react_time = 1500;
+					self.bot_pers.skill.reaction_time = 1000;
+					self.bot_pers.skill.no_trace_ads_time = 500;
+					self.bot_pers.skill.no_trace_look_time = 600;
+					self.bot_pers.skill.remember_time = 750;
+					self.bot_pers.skill.fov = 0.7;
+					self.bot_pers.skill.dist_max = 2500;
+					self.bot_pers.skill.dist_start = 1000;
+					self.bot_pers.skill.spawn_time = 0.75;
+					self.bot_pers.skill.help_dist = 0;
+					self.bot_pers.skill.semi_time = 0.9;
+					self.bot_pers.skill.shoot_after_time = 1;
+					self.bot_pers.skill.aim_offset_time = 1.5;
+					self.bot_pers.skill.aim_offset_amount = 4;
+					self.bot_pers.skill.bone_update_interval = 2;
+					self.bot_pers.skill.bones = "j_spine4,j_ankle_le,j_ankle_ri";
+					self.bot_pers.skill.ads_fov_multi = 0.5;
+					self.bot_pers.skill.ads_aimspeed_multi = 0.5;
 					
-					self.pers[ "bots" ][ "behavior" ][ "strafe" ] = 0;
-					self.pers[ "bots" ][ "behavior" ][ "nade" ] = 10;
-					self.pers[ "bots" ][ "behavior" ][ "camp" ] = 5;
-					self.pers[ "bots" ][ "behavior" ][ "follow" ] = 5;
-					self.pers[ "bots" ][ "behavior" ][ "crouch" ] = 20;
-					self.pers[ "bots" ][ "behavior" ][ "switch" ] = 2;
-					self.pers[ "bots" ][ "behavior" ][ "class" ] = 2;
-					self.pers[ "bots" ][ "behavior" ][ "jump" ] = 0;
+					self.bot_pers.behavior.strafe = 0;
+					self.bot_pers.behavior.nade = 10;
+					self.bot_pers.behavior.camp = 5;
+					self.bot_pers.behavior.follow = 5;
+					self.bot_pers.behavior.crouch = 20;
+					self.bot_pers.behavior.switch_weapon = 2;
+					self.bot_pers.behavior.class = 2;
+					self.bot_pers.behavior.jump = 0;
 					break;
 					
 				case 2:
-					self.pers[ "bots" ][ "skill" ][ "aim_time" ] = 0.55;
-					self.pers[ "bots" ][ "skill" ][ "init_react_time" ] = 1000;
-					self.pers[ "bots" ][ "skill" ][ "reaction_time" ] = 800;
-					self.pers[ "bots" ][ "skill" ][ "no_trace_ads_time" ] = 1000;
-					self.pers[ "bots" ][ "skill" ][ "no_trace_look_time" ] = 1250;
-					self.pers[ "bots" ][ "skill" ][ "remember_time" ] = 1500;
-					self.pers[ "bots" ][ "skill" ][ "fov" ] = 0.65;
-					self.pers[ "bots" ][ "skill" ][ "dist_max" ] = 3000;
-					self.pers[ "bots" ][ "skill" ][ "dist_start" ] = 1500;
-					self.pers[ "bots" ][ "skill" ][ "spawn_time" ] = 0.65;
-					self.pers[ "bots" ][ "skill" ][ "help_dist" ] = 500;
-					self.pers[ "bots" ][ "skill" ][ "semi_time" ] = 0.75;
-					self.pers[ "bots" ][ "skill" ][ "shoot_after_time" ] = 0.75;
-					self.pers[ "bots" ][ "skill" ][ "aim_offset_time" ] = 1;
-					self.pers[ "bots" ][ "skill" ][ "aim_offset_amount" ] = 3;
-					self.pers[ "bots" ][ "skill" ][ "bone_update_interval" ] = 1.5;
-					self.pers[ "bots" ][ "skill" ][ "bones" ] = "j_spine4,j_ankle_le,j_ankle_ri,j_head";
-					self.pers[ "bots" ][ "skill" ][ "ads_fov_multi" ] = 0.5;
-					self.pers[ "bots" ][ "skill" ][ "ads_aimspeed_multi" ] = 0.5;
+					self.bot_pers.skill.aim_time = 0.55;
+					self.bot_pers.skill.init_react_time = 1000;
+					self.bot_pers.skill.reaction_time = 800;
+					self.bot_pers.skill.no_trace_ads_time = 1000;
+					self.bot_pers.skill.no_trace_look_time = 1250;
+					self.bot_pers.skill.remember_time = 1500;
+					self.bot_pers.skill.fov = 0.65;
+					self.bot_pers.skill.dist_max = 3000;
+					self.bot_pers.skill.dist_start = 1500;
+					self.bot_pers.skill.spawn_time = 0.65;
+					self.bot_pers.skill.help_dist = 500;
+					self.bot_pers.skill.semi_time = 0.75;
+					self.bot_pers.skill.shoot_after_time = 0.75;
+					self.bot_pers.skill.aim_offset_time = 1;
+					self.bot_pers.skill.aim_offset_amount = 3;
+					self.bot_pers.skill.bone_update_interval = 1.5;
+					self.bot_pers.skill.bones = "j_spine4,j_ankle_le,j_ankle_ri,j_head";
+					self.bot_pers.skill.ads_fov_multi = 0.5;
+					self.bot_pers.skill.ads_aimspeed_multi = 0.5;
 					
-					self.pers[ "bots" ][ "behavior" ][ "strafe" ] = 10;
-					self.pers[ "bots" ][ "behavior" ][ "nade" ] = 15;
-					self.pers[ "bots" ][ "behavior" ][ "camp" ] = 5;
-					self.pers[ "bots" ][ "behavior" ][ "follow" ] = 5;
-					self.pers[ "bots" ][ "behavior" ][ "crouch" ] = 15;
-					self.pers[ "bots" ][ "behavior" ][ "switch" ] = 2;
-					self.pers[ "bots" ][ "behavior" ][ "class" ] = 2;
-					self.pers[ "bots" ][ "behavior" ][ "jump" ] = 10;
+					self.bot_pers.behavior.strafe = 10;
+					self.bot_pers.behavior.nade = 15;
+					self.bot_pers.behavior.camp = 5;
+					self.bot_pers.behavior.follow = 5;
+					self.bot_pers.behavior.crouch = 15;
+					self.bot_pers.behavior.switch_weapon = 2;
+					self.bot_pers.behavior.class = 2;
+					self.bot_pers.behavior.jump = 10;
 					break;
 					
 				case 3:
-					self.pers[ "bots" ][ "skill" ][ "aim_time" ] = 0.4;
-					self.pers[ "bots" ][ "skill" ][ "init_react_time" ] = 750;
-					self.pers[ "bots" ][ "skill" ][ "reaction_time" ] = 500;
-					self.pers[ "bots" ][ "skill" ][ "no_trace_ads_time" ] = 1000;
-					self.pers[ "bots" ][ "skill" ][ "no_trace_look_time" ] = 1500;
-					self.pers[ "bots" ][ "skill" ][ "remember_time" ] = 2000;
-					self.pers[ "bots" ][ "skill" ][ "fov" ] = 0.6;
-					self.pers[ "bots" ][ "skill" ][ "dist_max" ] = 4000;
-					self.pers[ "bots" ][ "skill" ][ "dist_start" ] = 2250;
-					self.pers[ "bots" ][ "skill" ][ "spawn_time" ] = 0.5;
-					self.pers[ "bots" ][ "skill" ][ "help_dist" ] = 750;
-					self.pers[ "bots" ][ "skill" ][ "semi_time" ] = 0.65;
-					self.pers[ "bots" ][ "skill" ][ "shoot_after_time" ] = 0.65;
-					self.pers[ "bots" ][ "skill" ][ "aim_offset_time" ] = 0.75;
-					self.pers[ "bots" ][ "skill" ][ "aim_offset_amount" ] = 2.5;
-					self.pers[ "bots" ][ "skill" ][ "bone_update_interval" ] = 1;
-					self.pers[ "bots" ][ "skill" ][ "bones" ] = "j_spine4,j_spine4,j_ankle_le,j_ankle_ri,j_head";
-					self.pers[ "bots" ][ "skill" ][ "ads_fov_multi" ] = 0.5;
-					self.pers[ "bots" ][ "skill" ][ "ads_aimspeed_multi" ] = 0.5;
+					self.bot_pers.skill.aim_time = 0.4;
+					self.bot_pers.skill.init_react_time = 750;
+					self.bot_pers.skill.reaction_time = 500;
+					self.bot_pers.skill.no_trace_ads_time = 1000;
+					self.bot_pers.skill.no_trace_look_time = 1500;
+					self.bot_pers.skill.remember_time = 2000;
+					self.bot_pers.skill.fov = 0.6;
+					self.bot_pers.skill.dist_max = 4000;
+					self.bot_pers.skill.dist_start = 2250;
+					self.bot_pers.skill.spawn_time = 0.5;
+					self.bot_pers.skill.help_dist = 750;
+					self.bot_pers.skill.semi_time = 0.65;
+					self.bot_pers.skill.shoot_after_time = 0.65;
+					self.bot_pers.skill.aim_offset_time = 0.75;
+					self.bot_pers.skill.aim_offset_amount = 2.5;
+					self.bot_pers.skill.bone_update_interval = 1;
+					self.bot_pers.skill.bones = "j_spine4,j_spine4,j_ankle_le,j_ankle_ri,j_head";
+					self.bot_pers.skill.ads_fov_multi = 0.5;
+					self.bot_pers.skill.ads_aimspeed_multi = 0.5;
 					
-					self.pers[ "bots" ][ "behavior" ][ "strafe" ] = 20;
-					self.pers[ "bots" ][ "behavior" ][ "nade" ] = 20;
-					self.pers[ "bots" ][ "behavior" ][ "camp" ] = 5;
-					self.pers[ "bots" ][ "behavior" ][ "follow" ] = 5;
-					self.pers[ "bots" ][ "behavior" ][ "crouch" ] = 10;
-					self.pers[ "bots" ][ "behavior" ][ "switch" ] = 2;
-					self.pers[ "bots" ][ "behavior" ][ "class" ] = 2;
-					self.pers[ "bots" ][ "behavior" ][ "jump" ] = 25;
+					self.bot_pers.behavior.strafe = 20;
+					self.bot_pers.behavior.nade = 20;
+					self.bot_pers.behavior.camp = 5;
+					self.bot_pers.behavior.follow = 5;
+					self.bot_pers.behavior.crouch = 10;
+					self.bot_pers.behavior.switch_weapon = 2;
+					self.bot_pers.behavior.class = 2;
+					self.bot_pers.behavior.jump = 25;
 					break;
 					
 				case 4:
-					self.pers[ "bots" ][ "skill" ][ "aim_time" ] = 0.3;
-					self.pers[ "bots" ][ "skill" ][ "init_react_time" ] = 600;
-					self.pers[ "bots" ][ "skill" ][ "reaction_time" ] = 400;
-					self.pers[ "bots" ][ "skill" ][ "no_trace_ads_time" ] = 1000;
-					self.pers[ "bots" ][ "skill" ][ "no_trace_look_time" ] = 1500;
-					self.pers[ "bots" ][ "skill" ][ "remember_time" ] = 3000;
-					self.pers[ "bots" ][ "skill" ][ "fov" ] = 0.55;
-					self.pers[ "bots" ][ "skill" ][ "dist_max" ] = 5000;
-					self.pers[ "bots" ][ "skill" ][ "dist_start" ] = 3350;
-					self.pers[ "bots" ][ "skill" ][ "spawn_time" ] = 0.35;
-					self.pers[ "bots" ][ "skill" ][ "help_dist" ] = 1000;
-					self.pers[ "bots" ][ "skill" ][ "semi_time" ] = 0.5;
-					self.pers[ "bots" ][ "skill" ][ "shoot_after_time" ] = 0.5;
-					self.pers[ "bots" ][ "skill" ][ "aim_offset_time" ] = 0.5;
-					self.pers[ "bots" ][ "skill" ][ "aim_offset_amount" ] = 2;
-					self.pers[ "bots" ][ "skill" ][ "bone_update_interval" ] = 0.75;
-					self.pers[ "bots" ][ "skill" ][ "bones" ] = "j_spine4,j_spine4,j_ankle_le,j_ankle_ri,j_head,j_head";
-					self.pers[ "bots" ][ "skill" ][ "ads_fov_multi" ] = 0.5;
-					self.pers[ "bots" ][ "skill" ][ "ads_aimspeed_multi" ] = 0.5;
+					self.bot_pers.skill.aim_time = 0.3;
+					self.bot_pers.skill.init_react_time = 600;
+					self.bot_pers.skill.reaction_time = 400;
+					self.bot_pers.skill.no_trace_ads_time = 1000;
+					self.bot_pers.skill.no_trace_look_time = 1500;
+					self.bot_pers.skill.remember_time = 3000;
+					self.bot_pers.skill.fov = 0.55;
+					self.bot_pers.skill.dist_max = 5000;
+					self.bot_pers.skill.dist_start = 3350;
+					self.bot_pers.skill.spawn_time = 0.35;
+					self.bot_pers.skill.help_dist = 1000;
+					self.bot_pers.skill.semi_time = 0.5;
+					self.bot_pers.skill.shoot_after_time = 0.5;
+					self.bot_pers.skill.aim_offset_time = 0.5;
+					self.bot_pers.skill.aim_offset_amount = 2;
+					self.bot_pers.skill.bone_update_interval = 0.75;
+					self.bot_pers.skill.bones = "j_spine4,j_spine4,j_ankle_le,j_ankle_ri,j_head,j_head";
+					self.bot_pers.skill.ads_fov_multi = 0.5;
+					self.bot_pers.skill.ads_aimspeed_multi = 0.5;
 					
-					self.pers[ "bots" ][ "behavior" ][ "strafe" ] = 30;
-					self.pers[ "bots" ][ "behavior" ][ "nade" ] = 25;
-					self.pers[ "bots" ][ "behavior" ][ "camp" ] = 5;
-					self.pers[ "bots" ][ "behavior" ][ "follow" ] = 5;
-					self.pers[ "bots" ][ "behavior" ][ "crouch" ] = 10;
-					self.pers[ "bots" ][ "behavior" ][ "switch" ] = 2;
-					self.pers[ "bots" ][ "behavior" ][ "class" ] = 2;
-					self.pers[ "bots" ][ "behavior" ][ "jump" ] = 35;
+					self.bot_pers.behavior.strafe = 30;
+					self.bot_pers.behavior.nade = 25;
+					self.bot_pers.behavior.camp = 5;
+					self.bot_pers.behavior.follow = 5;
+					self.bot_pers.behavior.crouch = 10;
+					self.bot_pers.behavior.switch_weapon = 2;
+					self.bot_pers.behavior.class = 2;
+					self.bot_pers.behavior.jump = 35;
 					break;
 					
 				case 5:
-					self.pers[ "bots" ][ "skill" ][ "aim_time" ] = 0.25;
-					self.pers[ "bots" ][ "skill" ][ "init_react_time" ] = 500;
-					self.pers[ "bots" ][ "skill" ][ "reaction_time" ] = 300;
-					self.pers[ "bots" ][ "skill" ][ "no_trace_ads_time" ] = 1500;
-					self.pers[ "bots" ][ "skill" ][ "no_trace_look_time" ] = 2000;
-					self.pers[ "bots" ][ "skill" ][ "remember_time" ] = 4000;
-					self.pers[ "bots" ][ "skill" ][ "fov" ] = 0.5;
-					self.pers[ "bots" ][ "skill" ][ "dist_max" ] = 7500;
-					self.pers[ "bots" ][ "skill" ][ "dist_start" ] = 5000;
-					self.pers[ "bots" ][ "skill" ][ "spawn_time" ] = 0.25;
-					self.pers[ "bots" ][ "skill" ][ "help_dist" ] = 1500;
-					self.pers[ "bots" ][ "skill" ][ "semi_time" ] = 0.4;
-					self.pers[ "bots" ][ "skill" ][ "shoot_after_time" ] = 0.35;
-					self.pers[ "bots" ][ "skill" ][ "aim_offset_time" ] = 0.35;
-					self.pers[ "bots" ][ "skill" ][ "aim_offset_amount" ] = 1.5;
-					self.pers[ "bots" ][ "skill" ][ "bone_update_interval" ] = 0.5;
-					self.pers[ "bots" ][ "skill" ][ "bones" ] = "j_spine4,j_head";
-					self.pers[ "bots" ][ "skill" ][ "ads_fov_multi" ] = 0.5;
-					self.pers[ "bots" ][ "skill" ][ "ads_aimspeed_multi" ] = 0.5;
+					self.bot_pers.skill.aim_time = 0.25;
+					self.bot_pers.skill.init_react_time = 500;
+					self.bot_pers.skill.reaction_time = 300;
+					self.bot_pers.skill.no_trace_ads_time = 1500;
+					self.bot_pers.skill.no_trace_look_time = 2000;
+					self.bot_pers.skill.remember_time = 4000;
+					self.bot_pers.skill.fov = 0.5;
+					self.bot_pers.skill.dist_max = 7500;
+					self.bot_pers.skill.dist_start = 5000;
+					self.bot_pers.skill.spawn_time = 0.25;
+					self.bot_pers.skill.help_dist = 1500;
+					self.bot_pers.skill.semi_time = 0.4;
+					self.bot_pers.skill.shoot_after_time = 0.35;
+					self.bot_pers.skill.aim_offset_time = 0.35;
+					self.bot_pers.skill.aim_offset_amount = 1.5;
+					self.bot_pers.skill.bone_update_interval = 0.5;
+					self.bot_pers.skill.bones = "j_spine4,j_head";
+					self.bot_pers.skill.ads_fov_multi = 0.5;
+					self.bot_pers.skill.ads_aimspeed_multi = 0.5;
 					
-					self.pers[ "bots" ][ "behavior" ][ "strafe" ] = 40;
-					self.pers[ "bots" ][ "behavior" ][ "nade" ] = 35;
-					self.pers[ "bots" ][ "behavior" ][ "camp" ] = 5;
-					self.pers[ "bots" ][ "behavior" ][ "follow" ] = 5;
-					self.pers[ "bots" ][ "behavior" ][ "crouch" ] = 10;
-					self.pers[ "bots" ][ "behavior" ][ "switch" ] = 2;
-					self.pers[ "bots" ][ "behavior" ][ "class" ] = 2;
-					self.pers[ "bots" ][ "behavior" ][ "jump" ] = 50;
+					self.bot_pers.behavior.strafe = 40;
+					self.bot_pers.behavior.nade = 35;
+					self.bot_pers.behavior.camp = 5;
+					self.bot_pers.behavior.follow = 5;
+					self.bot_pers.behavior.crouch = 10;
+					self.bot_pers.behavior.switch_weapon = 2;
+					self.bot_pers.behavior.class = 2;
+					self.bot_pers.behavior.jump = 50;
 					break;
 					
 				case 6:
-					self.pers[ "bots" ][ "skill" ][ "aim_time" ] = 0.2;
-					self.pers[ "bots" ][ "skill" ][ "init_react_time" ] = 250;
-					self.pers[ "bots" ][ "skill" ][ "reaction_time" ] = 150;
-					self.pers[ "bots" ][ "skill" ][ "no_trace_ads_time" ] = 2000;
-					self.pers[ "bots" ][ "skill" ][ "no_trace_look_time" ] = 3000;
-					self.pers[ "bots" ][ "skill" ][ "remember_time" ] = 5000;
-					self.pers[ "bots" ][ "skill" ][ "fov" ] = 0.45;
-					self.pers[ "bots" ][ "skill" ][ "dist_max" ] = 10000;
-					self.pers[ "bots" ][ "skill" ][ "dist_start" ] = 7500;
-					self.pers[ "bots" ][ "skill" ][ "spawn_time" ] = 0.2;
-					self.pers[ "bots" ][ "skill" ][ "help_dist" ] = 2000;
-					self.pers[ "bots" ][ "skill" ][ "semi_time" ] = 0.25;
-					self.pers[ "bots" ][ "skill" ][ "shoot_after_time" ] = 0.25;
-					self.pers[ "bots" ][ "skill" ][ "aim_offset_time" ] = 0.25;
-					self.pers[ "bots" ][ "skill" ][ "aim_offset_amount" ] = 1;
-					self.pers[ "bots" ][ "skill" ][ "bone_update_interval" ] = 0.25;
-					self.pers[ "bots" ][ "skill" ][ "bones" ] = "j_spine4,j_head,j_head";
-					self.pers[ "bots" ][ "skill" ][ "ads_fov_multi" ] = 0.5;
-					self.pers[ "bots" ][ "skill" ][ "ads_aimspeed_multi" ] = 0.5;
+					self.bot_pers.skill.aim_time = 0.2;
+					self.bot_pers.skill.init_react_time = 250;
+					self.bot_pers.skill.reaction_time = 150;
+					self.bot_pers.skill.no_trace_ads_time = 2000;
+					self.bot_pers.skill.no_trace_look_time = 3000;
+					self.bot_pers.skill.remember_time = 5000;
+					self.bot_pers.skill.fov = 0.45;
+					self.bot_pers.skill.dist_max = 10000;
+					self.bot_pers.skill.dist_start = 7500;
+					self.bot_pers.skill.spawn_time = 0.2;
+					self.bot_pers.skill.help_dist = 2000;
+					self.bot_pers.skill.semi_time = 0.25;
+					self.bot_pers.skill.shoot_after_time = 0.25;
+					self.bot_pers.skill.aim_offset_time = 0.25;
+					self.bot_pers.skill.aim_offset_amount = 1;
+					self.bot_pers.skill.bone_update_interval = 0.25;
+					self.bot_pers.skill.bones = "j_spine4,j_head,j_head";
+					self.bot_pers.skill.ads_fov_multi = 0.5;
+					self.bot_pers.skill.ads_aimspeed_multi = 0.5;
 					
-					self.pers[ "bots" ][ "behavior" ][ "strafe" ] = 50;
-					self.pers[ "bots" ][ "behavior" ][ "nade" ] = 45;
-					self.pers[ "bots" ][ "behavior" ][ "camp" ] = 5;
-					self.pers[ "bots" ][ "behavior" ][ "follow" ] = 5;
-					self.pers[ "bots" ][ "behavior" ][ "crouch" ] = 10;
-					self.pers[ "bots" ][ "behavior" ][ "switch" ] = 2;
-					self.pers[ "bots" ][ "behavior" ][ "class" ] = 2;
-					self.pers[ "bots" ][ "behavior" ][ "jump" ] = 75;
+					self.bot_pers.behavior.strafe = 50;
+					self.bot_pers.behavior.nade = 45;
+					self.bot_pers.behavior.camp = 5;
+					self.bot_pers.behavior.follow = 5;
+					self.bot_pers.behavior.crouch = 10;
+					self.bot_pers.behavior.switch_weapon = 2;
+					self.bot_pers.behavior.class = 2;
+					self.bot_pers.behavior.jump = 75;
 					break;
 					
 				case 7:
-					self.pers[ "bots" ][ "skill" ][ "aim_time" ] = 0.1;
-					self.pers[ "bots" ][ "skill" ][ "init_react_time" ] = 100;
-					self.pers[ "bots" ][ "skill" ][ "reaction_time" ] = 50;
-					self.pers[ "bots" ][ "skill" ][ "no_trace_ads_time" ] = 2500;
-					self.pers[ "bots" ][ "skill" ][ "no_trace_look_time" ] = 4000;
-					self.pers[ "bots" ][ "skill" ][ "remember_time" ] = 7500;
-					self.pers[ "bots" ][ "skill" ][ "fov" ] = 0.4;
-					self.pers[ "bots" ][ "skill" ][ "dist_max" ] = 15000;
-					self.pers[ "bots" ][ "skill" ][ "dist_start" ] = 10000;
-					self.pers[ "bots" ][ "skill" ][ "spawn_time" ] = 0.05;
-					self.pers[ "bots" ][ "skill" ][ "help_dist" ] = 3000;
-					self.pers[ "bots" ][ "skill" ][ "semi_time" ] = 0.1;
-					self.pers[ "bots" ][ "skill" ][ "shoot_after_time" ] = 0;
-					self.pers[ "bots" ][ "skill" ][ "aim_offset_time" ] = 0;
-					self.pers[ "bots" ][ "skill" ][ "aim_offset_amount" ] = 0;
-					self.pers[ "bots" ][ "skill" ][ "bone_update_interval" ] = 0.05;
-					self.pers[ "bots" ][ "skill" ][ "bones" ] = "j_head";
-					self.pers[ "bots" ][ "skill" ][ "ads_fov_multi" ] = 0.5;
-					self.pers[ "bots" ][ "skill" ][ "ads_aimspeed_multi" ] = 0.5;
+					self.bot_pers.skill.aim_time = 0.1;
+					self.bot_pers.skill.init_react_time = 100;
+					self.bot_pers.skill.reaction_time = 50;
+					self.bot_pers.skill.no_trace_ads_time = 2500;
+					self.bot_pers.skill.no_trace_look_time = 4000;
+					self.bot_pers.skill.remember_time = 7500;
+					self.bot_pers.skill.fov = 0.4;
+					self.bot_pers.skill.dist_max = 15000;
+					self.bot_pers.skill.dist_start = 10000;
+					self.bot_pers.skill.spawn_time = 0.05;
+					self.bot_pers.skill.help_dist = 3000;
+					self.bot_pers.skill.semi_time = 0.1;
+					self.bot_pers.skill.shoot_after_time = 0;
+					self.bot_pers.skill.aim_offset_time = 0;
+					self.bot_pers.skill.aim_offset_amount = 0;
+					self.bot_pers.skill.bone_update_interval = 0.05;
+					self.bot_pers.skill.bones = "j_head";
+					self.bot_pers.skill.ads_fov_multi = 0.5;
+					self.bot_pers.skill.ads_aimspeed_multi = 0.5;
 					
-					self.pers[ "bots" ][ "behavior" ][ "strafe" ] = 65;
-					self.pers[ "bots" ][ "behavior" ][ "nade" ] = 65;
-					self.pers[ "bots" ][ "behavior" ][ "camp" ] = 5;
-					self.pers[ "bots" ][ "behavior" ][ "follow" ] = 5;
-					self.pers[ "bots" ][ "behavior" ][ "crouch" ] = 5;
-					self.pers[ "bots" ][ "behavior" ][ "switch" ] = 2;
-					self.pers[ "bots" ][ "behavior" ][ "class" ] = 2;
-					self.pers[ "bots" ][ "behavior" ][ "jump" ] = 90;
+					self.bot_pers.behavior.strafe = 65;
+					self.bot_pers.behavior.nade = 65;
+					self.bot_pers.behavior.camp = 5;
+					self.bot_pers.behavior.follow = 5;
+					self.bot_pers.behavior.crouch = 5;
+					self.bot_pers.behavior.switch_weapon = 2;
+					self.bot_pers.behavior.class = 2;
+					self.bot_pers.behavior.jump = 90;
 					break;
 			}
 		}
@@ -526,9 +526,9 @@ teamWatch()
 	
 	for ( ;; )
 	{
-		while ( !isdefined( self.pers[ "team" ] ) || !allowTeamChoice() )
+		while ( !isdefined( self.team ) || !allowTeamChoice() )
 		{
-			wait .05;
+			wait .25;
 		}
 		
 		wait 0.1;
@@ -538,9 +538,9 @@ teamWatch()
 			self notify( "menuresponse", game[ "menu_team" ], getcvar( "bots_team" ) );
 		}
 		
-		while ( isdefined( self.pers[ "team" ] ) )
+		while ( isdefined( self.team ) )
 		{
-			wait .05;
+			wait .25;
 		}
 	}
 }
@@ -612,23 +612,25 @@ classWatch()
 	
 	for ( ;; )
 	{
-		while ( !isdefined( self.pers[ "team" ] ) || !allowClassChoice() )
+		while ( !isdefined( self.team ) || !allowClassChoice() )
 		{
-			wait .05;
+			wait .25;
 		}
 		
 		wait 0.5;
-		
-		if ( !isdefined( self.pers[ "weapon" ] ) || self.pers[ "weapon" ] == "" || !isdefined( self.bot_change_class ) )
+		weapon = self.pers[ "weapon" ];
+
+		if ( !isdefined( weapon ) || weapon == "" || !isdefined( self.bot_change_class ) )
 		{
 			self notify( "menuresponse", game[ "menu_weapon_" + self.team ], self chooseRandomClass() );
 		}
 		
 		self.bot_change_class = true;
 		
-		while ( isdefined( self.pers[ "team" ] ) && isdefined( self.pers[ "weapon" ] ) && self.pers[ "weapon" ] != "" && isdefined( self.bot_change_class ) )
+		while ( isdefined( self.team ) && isdefined( weapon ) && weapon != "" && isdefined( self.bot_change_class ) )
 		{
-			wait .05;
+			wait .25;
+			weapon = self.pers[ "weapon" ];
 		}
 	}
 }
@@ -644,7 +646,7 @@ onSpawned()
 	{
 		self waittill( "spawned_player" );
 		
-		if ( randomint( 100 ) <= self.pers[ "bots" ][ "behavior" ][ "class" ] )
+		if ( randomint( 100 ) <= self.bot_pers.behavior.class )
 		{
 			self.bot_change_class = undefined;
 		}
@@ -759,7 +761,7 @@ stop_go_target_on_death( tar )
 */
 bot_uav_think_loop()
 {
-	dist = self.pers[ "bots" ][ "skill" ][ "help_dist" ];
+	dist = self.bot_pers.skill.help_dist;
 	dist *= dist * 8;
 	
 	for ( i = level.players.size - 1; i >= 0; i-- )
@@ -807,7 +809,7 @@ bot_uav_think_loop()
 		{
 			self BotNotifyBotEvent( "uav_target", "start", player );
 			
-			distSq = self.pers[ "bots" ][ "skill" ][ "help_dist" ] * self.pers[ "bots" ][ "skill" ][ "help_dist" ];
+			distSq = self.bot_pers.skill.help_dist * self.bot_pers.skill.help_dist;
 			
 			if ( distFromPlayer < distSq && bullettracepassed( self getEyePos(), player getTagOrigin( "j_spine4" ), false, player ) )
 			{
@@ -844,7 +846,7 @@ bot_uav_think()
 	{
 		wait 0.75;
 		
-		if ( self.pers[ "bots" ][ "skill" ][ "base" ] <= 1 )
+		if ( self.bot_pers.skill.base <= 1 )
 		{
 			continue;
 		}
@@ -947,7 +949,7 @@ bot_listen_to_steps()
 	{
 		wait 1;
 		
-		if ( self.pers[ "bots" ][ "skill" ][ "base" ] < 3 )
+		if ( self.bot_pers.skill.base < 3 )
 		{
 			continue;
 		}
@@ -968,7 +970,7 @@ follow_target_loop()
 		return;
 	}
 	
-	if ( randomint( 100 ) > self.pers[ "bots" ][ "behavior" ][ "follow" ] * 5 )
+	if ( randomint( 100 ) > self.bot_pers.behavior.follow * 5 )
 	{
 		return;
 	}
@@ -1020,7 +1022,7 @@ bot_revenge_think()
 	self endon( "death" );
 	self endon( "disconnect" );
 	
-	if ( self.pers[ "bots" ][ "skill" ][ "base" ] <= 1 )
+	if ( self.bot_pers.skill.base <= 1 )
 	{
 		return;
 	}
@@ -1101,7 +1103,7 @@ doReloadCancel_loop()
 	}
 	
 	// check difficulty
-	if ( self.pers[ "bots" ][ "skill" ][ "base" ] <= 3 )
+	if ( self.bot_pers.skill.base <= 3 )
 	{
 		return;
 	}
@@ -1182,7 +1184,7 @@ bot_weapon_think_loop( data )
 	{
 		data.first = false;
 		
-		if ( randomint( 100 ) > self.pers[ "bots" ][ "behavior" ][ "initswitch" ] )
+		if ( randomint( 100 ) > self.bot_pers.behavior.initswitch )
 		{
 			return;
 		}
@@ -1191,7 +1193,7 @@ bot_weapon_think_loop( data )
 	{
 		if ( curWeap != "none" && self getAmmoCount( curWeap ) )
 		{
-			if ( randomint( 100 ) > self.pers[ "bots" ][ "behavior" ][ "switch" ] )
+			if ( randomint( 100 ) > self.bot_pers.behavior.switch_weapon )
 			{
 				return;
 			}
@@ -1266,7 +1268,7 @@ bot_weapon_think()
 bot_think_follow_loop()
 {
 	follows = [];
-	distSq = self.pers[ "bots" ][ "skill" ][ "help_dist" ] * self.pers[ "bots" ][ "skill" ][ "help_dist" ];
+	distSq = self.bot_pers.skill.help_dist * self.bot_pers.skill.help_dist;
 	
 	for ( i = level.players.size - 1; i >= 0; i-- )
 	{
@@ -1334,7 +1336,7 @@ bot_think_follow()
 			continue;
 		}
 		
-		if ( randomint( 100 ) > self.pers[ "bots" ][ "behavior" ][ "follow" ] )
+		if ( randomint( 100 ) > self.bot_pers.behavior.follow )
 		{
 			continue;
 		}
@@ -1482,7 +1484,7 @@ bot_think_camp()
 			continue;
 		}
 		
-		if ( randomint( 100 ) > self.pers[ "bots" ][ "behavior" ][ "camp" ] )
+		if ( randomint( 100 ) > self.bot_pers.behavior.camp )
 		{
 			continue;
 		}
@@ -1575,7 +1577,7 @@ bot_use_grenade_think_loop( data )
 	{
 		wait randomintrange( 4, 7 );
 		
-		chance = self.pers[ "bots" ][ "behavior" ][ "nade" ] / 2;
+		chance = self.bot_pers.behavior.nade / 2;
 		
 		if ( chance > 20 )
 		{
@@ -1778,7 +1780,7 @@ touchingRadio( radio )
 */
 bot_hq_loop()
 {
-	myTeam = self.pers[ "team" ];
+	myTeam = self.team;
 	otherTeam = getotherteam( myTeam );
 	radio = undefined;
 	
@@ -2151,7 +2153,7 @@ bot_cap_loop()
 		return;
 	}
 	
-	myTeam = self.pers[ "team" ];
+	myTeam = self.team;
 	otherTeam = getotherteam( myTeam );
 	
 	myflag = allied_flag;
@@ -2595,7 +2597,7 @@ bot_wait_stop_move()
 */
 bot_sd_defenders_loop( data )
 {
-	myTeam = self.pers[ "team" ];
+	myTeam = self.team;
 	otherTeam = getotherteam( myTeam );
 	
 	// bomb not planted, lets protect our sites
@@ -2805,7 +2807,7 @@ bot_sd_attackers_loop( data )
 		return;
 	}
 	
-	myTeam = self.pers[ "team" ];
+	myTeam = self.team;
 	otherTeam = getotherteam( myTeam );
 	
 	// bomb planted

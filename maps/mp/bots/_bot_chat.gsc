@@ -438,7 +438,7 @@ endgame_chat()
 			winningteam = "axis";
 		}
 		
-		if ( self.pers[ "team" ] == winningteam )
+		if ( self.team == winningteam )
 		{
 			switch ( randomint( 21 ) )
 			{
@@ -471,7 +471,7 @@ endgame_chat()
 					break;
 					
 				case 7:
-					self BotDoChat( 20, "^" + ( randomint( 6 ) + 1 ) + "My team " + self.pers[ "team" ] + " always wins!!" );
+					self BotDoChat( 20, "^" + ( randomint( 6 ) + 1 ) + "My team " + self.team + " always wins!!" );
 					break;
 					
 				case 8:
@@ -582,7 +582,7 @@ endgame_chat()
 						break;
 						
 					case 5:
-						self BotDoChat( 20, "^" + ( randomint( 6 ) + 1 ) + "My team " + self.pers[ "team" ] + " always loses!!" );
+						self BotDoChat( 20, "^" + ( randomint( 6 ) + 1 ) + "My team " + self.team + " always loses!!" );
 						break;
 						
 					case 2:

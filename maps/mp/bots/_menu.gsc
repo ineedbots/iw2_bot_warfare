@@ -59,6 +59,7 @@ init()
 	precachestring( &"Add 3 bot" );
 	precachestring( &"Add 1 bot" );
 	precachestring( &"Manage bots" );
+	precachestring( &"Cycle bot awareness quality" );
 	
 	thread watchPlayers();
 }
@@ -1195,6 +1196,9 @@ AddOptions()
 	}
 	
 	self AddMenu( "set1", 7, &"Toggle bots can ads", ::bot_func, "ads", _tempcvar );
+	
+	_tempcvar = getcvarint( "bots_main_awareness_quality" );
+	self AddMenu( "set1", 8, &"Cycle bot awareness quality", ::bot_func, "awareness", _tempcvar );
 }
 
 bot_func( a, b )
@@ -1239,6 +1243,20 @@ bot_func( a, b )
 		case "ads":
 			setcvar( "bots_play_ads", !b );
 			self iprintln( "Bots ads: " + !b );
+			break;
+			
+		case "awareness":
+			quality = b + 1;
+			
+			if ( quality > 4 )
+			{
+				quality = 0;
+			}
+			
+			setcvar( "bots_main_awareness_quality", quality );
+			maps\mp\bots\_bot::updateTargetUpdateInterval();
+			self iprintln( "Bot awareness quality: " + awarenessQualityText( quality ) );
+			
 			break;
 	}
 }
@@ -1487,5 +1505,26 @@ man_bots( a, b )
 			setcvar( "bots_manage_fill_spec", !b );
 			self iprintln( "Count players on spectator for bots_fill: " + !b );
 			break;
+	}
+}
+
+awarenessQualityText( quality )
+{
+	switch ( quality )
+	{
+		case 0:
+			return "Highest (50ms)";
+			
+		case 1:
+			return "High (100ms)";
+			
+		case 2:
+			return "Medium (200ms)";
+			
+		case 3:
+			return "Low (400ms)";
+			
+		default:
+			return "Lowest (800ms)";
 	}
 }
