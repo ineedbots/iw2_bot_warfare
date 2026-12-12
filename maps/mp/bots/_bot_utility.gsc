@@ -803,22 +803,23 @@ getTagOrigin( where )
 		return self.origin;
 	}
 	
-	if ( !isdefined( self.tags ) )
+	if ( !isdefined( self.tagInfo ) )
 	{
-		self.tags = [];
-		self.tagmap = [];
+		self.tagInfo = spawnstruct();
+		self.tagInfo.tags = [];
+		self.tagInfo.tagmap = [];
 	}
 	
-	if ( isdefined( self.tagmap[ where ] ) )
+	if ( isdefined( self.tagInfo.tagmap[ where ] ) )
 	{
-		return self.tagmap[ where ].origin;
+		return self.tagInfo.tagmap[ where ].origin;
 	}
 	
 	obj = spawn( "script_origin", ( 0, 0, 0 ) );
 	obj linkto( self, where, ( 0, 0, 0 ), ( 0, 0, 0 ) );
 	
-	self.tags[ self.tags.size ] = obj;
-	self.tagmap[ where ] = obj;
+	self.tagInfo.tags[ self.tagInfo.tags.size ] = obj;
+	self.tagInfo.tagmap[ where ] = obj;
 	
 	return self.origin;
 }

@@ -532,15 +532,14 @@ watchVelocity()
 */
 killTags()
 {
-	if ( isdefined( self.tags ) )
+	if ( isdefined( self.tagInfo ) )
 	{
-		for ( i = 0; i < self.tags.size; i++ )
+		for ( i = 0; i < self.tagInfo.tags.size; i++ )
 		{
-			self.tags[ i ] delete ();
+			self.tagInfo.tags[ i ] delete ();
 		}
 		
-		self.tags = undefined;
-		self.tagmap = undefined;
+		self.tagInfo = undefined;
 	}
 }
 
@@ -1402,14 +1401,14 @@ target_burst_limit()
 			{
 				level.bots_target_burst_queue.tail = undefined;
 			}
-
+			
 			if ( isdefined( old.player ) )
 			{
 				old.player notify( "target_burst_limit" );
 			}
-
+			
 			count++;
-
+			
 			if ( count >= level.bots_target_burst_limit )
 			{
 				break;
