@@ -138,6 +138,19 @@ BotBuiltinIsOnLadder()
 }
 
 /*
+	Returns undefined when the adapter has no visibility cache.
+*/
+BotBuiltinBotIsClientVisible( tar )
+{
+	if ( isdefined( level.bot_builtins ) && isdefined( level.bot_builtins[ "botisclientvisible" ] ) )
+	{
+		return self [[ level.bot_builtins[ "botisclientvisible" ] ]]( tar );
+	}
+	
+	return undefined;
+}
+
+/*
 	Returns if player is the host
 */
 is_host()
@@ -1256,6 +1269,14 @@ getConeDot( to, from, dir )
 	dirToTarget = vectornormalize( to - from );
 	forward = anglestoforward( dir );
 	return vectordot( dirToTarget, forward );
+}
+
+/*
+	Cached forward
+*/
+getConeDotForward( to, from, forward )
+{
+	return vectordot( vectornormalize( to - from ), forward );
 }
 
 /*
